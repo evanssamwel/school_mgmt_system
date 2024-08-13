@@ -1,6 +1,4 @@
-## Laravel School Management System (LSMS)
-
-**LSM System** is a simple role based school management system.
+## School Management System (LSMS)
 
 ### Installation
 01. `git clone https://github.com/sanz/laravel-school-management-system.git`
@@ -13,8 +11,6 @@
 08. `php artisan db:seed`
 09. `php artisan serve`
 
-### Packages
-01. `spatie/laravel-permission`
 
 ### Credentials
 
