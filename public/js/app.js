@@ -37585,6 +37585,36 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 window.$ = window.jQuery = jquery__WEBPACK_IMPORTED_MODULE_0___default.a;
 
+var themeStorageKey = 'school-management-theme';
+var themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
+function updateThemeToggle(button) {
+  var darkModeEnabled = document.documentElement.classList.contains('theme-dark');
+  var moonIcon = button.querySelector('[data-theme-icon="moon"]');
+  var sunIcon = button.querySelector('[data-theme-icon="sun"]');
+  var themeLabel = button.querySelector('[data-theme-label]');
+  var accessibleLabel = darkModeEnabled ? 'Switch to light mode' : 'Switch to dark mode';
+  if (moonIcon && sunIcon) {
+    moonIcon.classList.toggle('hidden', darkModeEnabled);
+    sunIcon.classList.toggle('hidden', !darkModeEnabled);
+  }
+  button.setAttribute('aria-label', accessibleLabel);
+  button.setAttribute('title', accessibleLabel);
+  button.setAttribute('aria-pressed', darkModeEnabled ? 'true' : 'false');
+  if (themeLabel) {
+    themeLabel.textContent = accessibleLabel;
+  }
+}
+function initializeThemeToggle() {
+  themeToggleButtons.forEach(function (button) {
+    updateThemeToggle(button);
+    button.addEventListener('click', function () {
+      var darkModeEnabled = document.documentElement.classList.toggle('theme-dark');
+      localStorage.setItem(themeStorageKey, darkModeEnabled ? 'dark' : 'light');
+      themeToggleButtons.forEach(updateThemeToggle);
+    });
+  });
+}
+initializeThemeToggle();
 
 // window.Vue = require('vue');
 
