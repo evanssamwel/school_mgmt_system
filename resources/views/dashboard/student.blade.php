@@ -11,7 +11,16 @@
             <p class="section-kicker">Your learning space</p>
             <h3>Student overview</h3>
         </div>
-        <span class="class-pill">Class {{ $student->class->class_name ?? 'Not assigned' }}</span>
+        <span class="class-pill">
+            Class {{ $student->class->class_name ?? 'Not assigned' }}
+            @if ($student->senior_school_pathway)
+                · {{ [
+                    'stem' => 'STEM',
+                    'social_sciences' => 'Social Sciences',
+                    'arts_sports_science' => 'Arts and Sports Science',
+                ][$student->senior_school_pathway] ?? '' }}
+            @endif
+        </span>
     </div>
 
     <div class="dashboard-grid dashboard-grid-three">
@@ -84,6 +93,47 @@
                 </div>
             @endforelse
         </div>
+    </div>
+</section>
+
+<section class="dashboard-panel mt-6">
+    <div class="panel-heading">
+        <div>
+            <p class="section-kicker">Competency-based learning</p>
+            <h3>Recent learning progress</h3>
+        </div>
+    </div>
+    <div class="divide-y divide-gray-200">
+        @forelse ($student->competencyAssessments->take(5) as $assessment)
+            <article class="py-4">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <strong>{{ $assessment->subject->name }}</strong>
+                        <p class="text-sm text-gray-600">{{ $assessment->strand }} · {{ $assessment->learning_outcome }}</p>
+                    </div>
+                    <span class="rounded bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                        {{ [
+                            'emerging' => 'Emerging',
+                            'approaching' => 'Approaching Expectations',
+                            'meeting' => 'Meeting Expectations',
+                            'exceeding' => 'Exceeding Expectations',
+                        ][$assessment->achievement_level] }}
+                    </span>
+                </div>
+                <p class="mt-1 text-xs text-gray-500">{{ $assessment->term }}, {{ $assessment->school_year }} · {{ $assessment->assessment_date->format('M j, Y') }}</p>
+                @if ($assessment->evidence)
+                    <p class="mt-2 text-sm text-gray-700"><strong>Observation:</strong> {{ $assessment->evidence }}</p>
+                @endif
+                @if ($assessment->next_steps)
+                    <p class="mt-1 text-sm text-gray-700"><strong>Next steps:</strong> {{ $assessment->next_steps }}</p>
+                @endif
+            </article>
+        @empty
+            <div class="empty-state">
+                <strong>No learning progress recorded yet</strong>
+                <span>Your teacher's competency assessments will appear here.</span>
+            </div>
+        @endforelse
     </div>
 </section>
 

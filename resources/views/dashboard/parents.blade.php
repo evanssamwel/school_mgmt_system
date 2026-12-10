@@ -45,6 +45,41 @@
                     <div><span>Class</span><strong>{{ $child->class->class_name ?? 'Not assigned' }}</strong></div>
                     <div><span>Roll number</span><strong>{{ $child->roll_number }}</strong></div>
                     <div><span>Student contact</span><strong>{{ $child->phone }}</strong></div>
+                    @if ($child->senior_school_pathway)
+                        <div>
+                            <span>Senior School pathway</span>
+                            <strong>{{ [
+                                'stem' => 'STEM',
+                                'social_sciences' => 'Social Sciences',
+                                'arts_sports_science' => 'Arts and Sports Science',
+                            ][$child->senior_school_pathway] ?? 'Not selected' }}</strong>
+                        </div>
+                    @endif
+                </div>
+                <div class="mt-4 border-t border-gray-200 pt-4">
+                    <h4 class="text-sm font-semibold text-gray-700">Recent learning progress</h4>
+                    @forelse ($child->competencyAssessments->take(3) as $assessment)
+                        <div class="mt-3 text-sm">
+                            <div class="flex flex-wrap justify-between gap-1">
+                                <strong>{{ $assessment->subject->name }} · {{ $assessment->strand }}</strong>
+                                <span class="text-xs font-semibold text-indigo-700">
+                                    {{ [
+                                        'emerging' => 'Emerging',
+                                        'approaching' => 'Approaching Expectations',
+                                        'meeting' => 'Meeting Expectations',
+                                        'exceeding' => 'Exceeding Expectations',
+                                    ][$assessment->achievement_level] }}
+                                </span>
+                            </div>
+                            <p class="text-gray-600">{{ $assessment->learning_outcome }}</p>
+                            <p class="text-xs text-gray-500">{{ $assessment->term }}, {{ $assessment->school_year }}</p>
+                            @if ($assessment->next_steps)
+                                <p class="mt-1 text-gray-600"><strong>Next steps:</strong> {{ $assessment->next_steps }}</p>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="mt-2 text-sm text-gray-500">No assessments recorded yet.</p>
+                    @endforelse
                 </div>
             </article>
         @empty

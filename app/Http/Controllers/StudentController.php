@@ -52,6 +52,7 @@ class StudentController extends Controller
             'password'          => 'required|string|min:8',
             'parent_id'         => 'required|numeric',
             'class_id'          => 'required|numeric',
+            'senior_school_pathway' => 'nullable|in:stem,social_sciences,arts_sports_science',
             'roll_number'       => [
                 'required',
                 'numeric',
@@ -85,6 +86,7 @@ class StudentController extends Controller
         $user->student()->create([
             'parent_id'         => $request->parent_id,
             'class_id'          => $request->class_id,
+            'senior_school_pathway' => $request->senior_school_pathway,
             'roll_number'       => $request->roll_number,
             'gender'            => $request->gender,
             'phone'             => $request->phone,
@@ -139,6 +141,7 @@ class StudentController extends Controller
             'email'             => 'required|string|email|max:255|unique:users,email,'.$student->user_id,
             'parent_id'         => 'required|numeric',
             'class_id'          => 'required|numeric',
+            'senior_school_pathway' => 'nullable|in:stem,social_sciences,arts_sports_science',
             'roll_number'       => [
                 'required',
                 'numeric',
@@ -169,6 +172,7 @@ class StudentController extends Controller
         $student->update([
             'parent_id'         => $request->parent_id,
             'class_id'          => $request->class_id,
+            'senior_school_pathway' => $request->senior_school_pathway,
             'roll_number'       => $request->roll_number,
             'gender'            => $request->gender,
             'phone'             => $request->phone,

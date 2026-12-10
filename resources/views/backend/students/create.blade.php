@@ -190,6 +190,25 @@
                 </div>
                 <div class="md:flex md:items-center mb-6">
                     <div class="md:w-1/3">
+                        <label for="senior_school_pathway" class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
+                            Senior School Pathway
+                        </label>
+                    </div>
+                    <div class="md:w-2/3">
+                        <select name="senior_school_pathway" id="senior_school_pathway" class="block w-full bg-gray-200 border border-gray-200 text-gray-700 py-3 px-4 rounded">
+                            <option value="">Not selected</option>
+                            <option value="stem" {{ old('senior_school_pathway') === 'stem' ? 'selected' : '' }}>STEM</option>
+                            <option value="social_sciences" {{ old('senior_school_pathway') === 'social_sciences' ? 'selected' : '' }}>Social Sciences</option>
+                            <option value="arts_sports_science" {{ old('senior_school_pathway') === 'arts_sports_science' ? 'selected' : '' }}>Arts and Sports Science</option>
+                        </select>
+                        <p class="text-gray-500 text-xs mt-1">Optional; use for learners considering Grades 10–12 pathways.</p>
+                        @error('senior_school_pathway')
+                            <p class="text-red-500 text-xs italic">{{ $message }}</p>
+                        @enderror
+                    </div>
+                </div>
+                <div class="md:flex md:items-center mb-6">
+                    <div class="md:w-1/3">
                         <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
                             Picture :
                         </label>

@@ -50,6 +50,7 @@
                         <span>{{ number_format($class->students_count) }} students <span aria-hidden="true">·</span> {{ $class->subjects->count() }} subjects</span>
                     </div>
                     <a class="button-primary button-small" href="{{ route('teacher.attendance.create', $class->id) }}">Take attendance</a>
+                    <a class="button-primary button-small" href="{{ route('assessments.create', ['class_id' => $class->id]) }}">Record progress</a>
                 </article>
             @empty
                 <div class="empty-state">
@@ -66,6 +67,7 @@
                 <p class="section-kicker">Curriculum</p>
                 <h3>Your subjects</h3>
             </div>
+            <a class="button-primary button-small" href="{{ route('assessments.index') }}">View progress records</a>
         </div>
         <div class="subject-list">
             @forelse ($teacher->subjects as $subject)

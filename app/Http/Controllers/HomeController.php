@@ -72,7 +72,12 @@ class HomeController extends Controller
 
         } elseif ($user->hasRole('Parent')) {
             
-            $parents = Parents::with(['children.user', 'children.class'])
+            $parents = Parents::with([
+                'children.user',
+                'children.class',
+                'children.competencyAssessments.subject',
+                'children.competencyAssessments.recorder',
+            ])
                 ->withCount('children')
                 ->findOrFail($user->parent->id);
 
@@ -84,6 +89,8 @@ class HomeController extends Controller
                 'user',
                 'parent.user',
                 'class.subjects.teacher.user',
+                'competencyAssessments.subject',
+                'competencyAssessments.recorder',
                 'attendances' => function ($query) {
                     $query->latest('attendence_date')->with('teacher.user');
                 },

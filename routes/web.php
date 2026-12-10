@@ -54,6 +54,13 @@ Route::group(['middleware' => ['auth','role:Teacher']], function ()
 {
     Route::post('attendance', 'AttendanceController@store')->name('teacher.attendance.store');
     Route::get('attendance-create/{classid}', 'AttendanceController@createByTeacher')->name('teacher.attendance.create');
+
+});
+
+Route::group(['middleware' => ['auth', 'role:Admin|Teacher']], function () {
+    Route::get('assessments', 'CompetencyAssessmentController@index')->name('assessments.index');
+    Route::get('assessments/create', 'CompetencyAssessmentController@create')->name('assessments.create');
+    Route::post('assessments', 'CompetencyAssessmentController@store')->name('assessments.store');
 });
 
 Route::group(['middleware' => ['auth','role:Parent']], function () 

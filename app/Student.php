@@ -10,6 +10,7 @@ class Student extends Model
         'user_id',
         'parent_id',
         'class_id',
+        'senior_school_pathway',
         'roll_number',
         'gender',
         'phone',
@@ -36,5 +37,12 @@ class Student extends Model
     public function attendances() 
     {
         return $this->hasMany(Attendance::class);
+    }
+
+    public function competencyAssessments()
+    {
+        return $this->hasMany(CompetencyAssessment::class)
+            ->latest('assessment_date')
+            ->latest('id');
     }
 }
