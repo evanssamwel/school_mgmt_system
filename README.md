@@ -1,8 +1,8 @@
-## School Management System (LSMS)
+## School Management System
 
 ### Installation
-01. `git clone https://github.com/sanz/laravel-school-management-system.git`
-02. `cd laravel-school-management-system`
+01. `git clone https://github.com/evanssamwel/school_mgmt_system.git`
+02. `cd school_mgmt_system`
 03. `composer install`
 04. `npm install`
 05. `cp .env.example .env`
