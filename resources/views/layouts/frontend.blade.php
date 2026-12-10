@@ -26,15 +26,8 @@
 
         @include('layouts.navbar')
         
-        <div class="main flex flex-wrap justify-end mt-16">
-            
-            <div class="content w-full">
-                <div class="container mx-auto p-4 sm:p-6">
-
-                    @yield('content')
-                    
-                </div>
-            </div>
+        <div class="auth-layout-content">
+            @yield('content')
         </div>
     </div>
 
