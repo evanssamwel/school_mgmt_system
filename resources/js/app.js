@@ -11,6 +11,7 @@ window.$ = window.jQuery = $;
 
 import 'jquery-ui/ui/widgets/datepicker.js';
 
+// Keep this key aligned with the early layout script to apply saved theme before first paint.
 const themeStorageKey = 'school-management-theme';
 const themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
 
