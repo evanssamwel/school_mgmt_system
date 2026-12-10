@@ -37585,6 +37585,8 @@ __webpack_require__(/*! ./bootstrap */ "./resources/js/bootstrap.js");
 
 window.$ = window.jQuery = jquery__WEBPACK_IMPORTED_MODULE_0___default.a;
 
+
+// Keep this key aligned with the early layout script to apply saved theme before first paint.
 var themeStorageKey = 'school-management-theme';
 var themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
 function updateThemeToggle(button) {
