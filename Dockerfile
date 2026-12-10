@@ -1,6 +1,7 @@
-FROM php:7.4-apache
+FROM php:7.4-apache-bullseye
 
-RUN apt-get update \
+RUN sed -i 's|deb.debian.org/debian|archive.debian.org/debian|g; s|security.debian.org/debian-security|archive.debian.org/debian-security|g' /etc/apt/sources.list \
+    && apt-get update -o Acquire::Check-Valid-Until=false \
     && apt-get install -y --no-install-recommends \
         git unzip libzip-dev libicu-dev libonig-dev \
         libpng-dev libjpeg-dev libfreetype6-dev \
