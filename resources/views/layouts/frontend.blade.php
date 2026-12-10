@@ -8,6 +8,16 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem('school-management-theme');
+            var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('theme-dark');
+            }
+        })();
+    </script>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     
 </head>

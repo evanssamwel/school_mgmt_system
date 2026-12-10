@@ -947,3 +947,242 @@ body.auth-shell {
         display: none;
     }
 }
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.theme-dark {
+    color-scheme: dark;
+    --ink: #e5e7eb;
+    --muted: #9ca3af;
+    --canvas: #0b1120;
+}
+
+.theme-dark body.app-shell,
+.theme-dark body.auth-shell {
+    color: #e5e7eb;
+    background: #0b1120;
+}
+
+.theme-dark .sidebar,
+.theme-dark .dashboard-panel,
+.theme-dark .metric-card,
+.theme-dark .auth-card,
+.theme-dark .family-card {
+    border-color: #263247;
+    background: #111a2b;
+}
+
+.theme-dark .sidebar a {
+    color: #a7b3c7;
+}
+
+.theme-dark .sidebar a:hover {
+    color: #c7d2fe;
+    background: #202c42;
+}
+
+.theme-dark .topbar #navdropdown {
+    border-color: #263247;
+    background: #111a2b;
+}
+
+.theme-dark .topbar #navdropdown a,
+.theme-dark .topbar #navdropdown button {
+    color: #d1d5db;
+}
+
+.theme-dark .page-heading h2,
+.theme-dark .section-heading h3,
+.theme-dark .panel-heading h3,
+.theme-dark .student-support h3,
+.theme-dark .metric-card strong,
+.theme-dark .student-row-main strong,
+.theme-dark .subject-row strong,
+.theme-dark .quick-actions strong,
+.theme-dark .class-card-content strong,
+.theme-dark .family-card-heading strong,
+.theme-dark .empty-state strong {
+    color: #f3f4f6;
+}
+
+.theme-dark .metric-label,
+.theme-dark .metric-note,
+.theme-dark .metric-link,
+.theme-dark .section-kicker,
+.theme-dark .student-row-main small,
+.theme-dark .subject-row small,
+.theme-dark .quick-actions small,
+.theme-dark .class-card-content span,
+.theme-dark .family-card-heading small,
+.theme-dark .student-support p:last-child {
+    color: #9caac0;
+}
+
+.theme-dark .student-row,
+.theme-dark .family-card-heading,
+.theme-dark .family-details,
+.theme-dark .subject-list,
+.theme-dark .subject-row,
+.theme-dark .attendance-list,
+.theme-dark .attendance-row,
+.theme-dark .quick-actions a,
+.theme-dark .class-card {
+    border-color: #263247;
+}
+
+.theme-dark .student-class,
+.theme-dark .subject-code,
+.theme-dark .dashboard-date,
+.theme-dark .class-pill {
+    background: #202c42;
+    color: #c7d2fe;
+}
+
+.theme-dark .student-avatar,
+.theme-dark .class-card-mark,
+.theme-dark .metric-icon-indigo {
+    background: #292b52;
+    color: #c7d2fe;
+}
+
+.theme-dark .metric-icon-teal {
+    background: #123b3b;
+    color: #99f6e4;
+}
+
+.theme-dark .metric-icon-amber {
+    background: #45351c;
+    color: #fde68a;
+}
+
+.theme-dark .metric-icon-blue {
+    background: #17364b;
+    color: #bae6fd;
+}
+
+.theme-dark .today-summary {
+    background: #123333;
+}
+
+.theme-dark .today-summary strong {
+    color: #99f6e4;
+}
+
+.theme-dark .today-summary span,
+.theme-dark .family-details span,
+.theme-dark .attendance-teacher,
+.theme-dark .row-arrow,
+.theme-dark .quick-actions b {
+    color: #a7b3c7;
+}
+
+.theme-dark .family-details strong,
+.theme-dark .attendance-date {
+    color: #d1d5db;
+}
+
+.theme-dark .quick-action-icon {
+    background: #292b52;
+    color: #c7d2fe;
+}
+
+.theme-dark .quick-action-teal {
+    background: #123b3b;
+    color: #99f6e4;
+}
+
+.theme-dark .quick-action-amber {
+    background: #45351c;
+    color: #fde68a;
+}
+
+.theme-dark .student-support {
+    background: #182440;
+}
+
+.theme-dark .auth-page {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15), transparent 28rem),
+        linear-gradient(135deg, #0b1120 0%, #111a2b 100%);
+}
+
+.theme-dark .auth-brand h1,
+.theme-dark .auth-field label {
+    color: #f3f4f6;
+}
+
+.theme-dark .auth-intro,
+.theme-dark .auth-remember {
+    color: #a7b3c7;
+}
+
+.theme-dark .auth-field input {
+    border-color: #37445a;
+    background: #0b1120;
+    color: #f3f4f6;
+}
+
+.theme-dark .demo-login {
+    background: #1a2539;
+    color: #cbd5e1;
+}
+
+.theme-dark .demo-login strong {
+    color: #f3f4f6;
+}
+
+.theme-dark .bg-white,
+.theme-dark .bg-gray-100,
+.theme-dark .bg-gray-200 {
+    background-color: #111a2b;
+}
+
+.theme-dark .bg-gray-300 {
+    background-color: #202c42;
+}
+
+.theme-dark .text-gray-500,
+.theme-dark .text-gray-600,
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-800 {
+    color: #c1ccdc;
+}
+
+.theme-dark .border-gray-100,
+.theme-dark .border-gray-200,
+.theme-dark .border-gray-300,
+.theme-dark .border-gray-400 {
+    border-color: #263247;
+}
+
+.theme-dark input:not([type="checkbox"]),
+.theme-dark textarea,
+.theme-dark select {
+    border-color: #37445a;
+    background-color: #0b1120;
+    color: #e5e7eb;
+}
+
+@media (max-width: 639px) {
+    .theme-toggle {
+        margin-right: 0.35rem;
+    }
+}

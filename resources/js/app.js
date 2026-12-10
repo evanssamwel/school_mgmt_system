@@ -11,6 +11,45 @@ window.$ = window.jQuery = $;
 
 import 'jquery-ui/ui/widgets/datepicker.js';
 
+const themeStorageKey = 'school-management-theme';
+const themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
+
+function updateThemeToggle(button) {
+    const darkModeEnabled = document.documentElement.classList.contains('theme-dark');
+    const moonIcon = button.querySelector('[data-theme-icon="moon"]');
+    const sunIcon = button.querySelector('[data-theme-icon="sun"]');
+    const themeLabel = button.querySelector('[data-theme-label]');
+    const accessibleLabel = darkModeEnabled ? 'Switch to light mode' : 'Switch to dark mode';
+
+    if (moonIcon && sunIcon) {
+        moonIcon.classList.toggle('hidden', darkModeEnabled);
+        sunIcon.classList.toggle('hidden', !darkModeEnabled);
+    }
+
+    button.setAttribute('aria-label', accessibleLabel);
+    button.setAttribute('title', accessibleLabel);
+    button.setAttribute('aria-pressed', darkModeEnabled ? 'true' : 'false');
+
+    if (themeLabel) {
+        themeLabel.textContent = accessibleLabel;
+    }
+}
+
+function initializeThemeToggle() {
+    themeToggleButtons.forEach(function (button) {
+        updateThemeToggle(button);
+
+        button.addEventListener('click', function () {
+            const darkModeEnabled = document.documentElement.classList.toggle('theme-dark');
+            localStorage.setItem(themeStorageKey, darkModeEnabled ? 'dark' : 'light');
+
+            themeToggleButtons.forEach(updateThemeToggle);
+        });
+    });
+}
+
+initializeThemeToggle();
+
 // window.Vue = require('vue');
 
 /**
