@@ -67,3 +67,4 @@ Use this document to resume planning and implementation in 2027. Treat it as a b
 4. Implement a small end-to-end feature, add focused tests, and update this roadmap.
 
 Reference starting points: [KNEC Competency Based Assessment](https://www.knec.ac.ke/competency-based-assessment-cba/index.html) and the [KNEC CBA Portal](https://cba.knec.ac.ke/). Check for current guidance before implementation.
+
