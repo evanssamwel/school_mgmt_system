@@ -1,52 +1,84 @@
-<div class="w-full block mt-8">
-    <div class="flex flex-wrap sm:flex-no-wrap justify-between">
-        <div class="w-full bg-gray-200 text-center border border-gray-300 px-8 py-6 rounded">
-            <h3 class="text-gray-700 uppercase font-bold">
-                <span class="text-4xl">{{ sprintf("%02d", $teacher->classes_count) }}</span>
-                <span class="leading-tight">Classes</span>
-            </h3>
+@php
+    $studentCount = $teacher->classes->sum('students_count');
+@endphp
+
+<section class="dashboard-section">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">Your teaching workspace</p>
+            <h3>My classes and subjects</h3>
         </div>
-        <div class="w-full bg-gray-200 text-center border border-gray-300 px-8 py-6 mx-0 sm:mx-6 my-4 sm:my-0 rounded">
-            <h3 class="text-gray-700 uppercase font-bold">
-                <span class="text-4xl">{{ sprintf("%02d", $teacher->subjects_count) }}</span>
-                <span class="leading-tight">Subjects</span>
-            </h3>
+        <span class="dashboard-date">{{ date('F j, Y') }}</span>
+    </div>
+
+    <div class="dashboard-grid dashboard-grid-three">
+        <div class="metric-card metric-indigo">
+            <span class="metric-icon metric-icon-indigo" aria-hidden="true">CL</span>
+            <span class="metric-label">Classes</span>
+            <strong>{{ number_format($teacher->classes_count) }}</strong>
+            <span class="metric-note">Assigned to you</span>
         </div>
-        <div class="w-full bg-gray-200 text-center border border-gray-300 px-8 py-6 rounded">
-            <h3 class="text-gray-700 uppercase font-bold">
-                <span class="text-4xl">{{ ($teacher->students[0]->students_count) ?? 0 }}</span>
-                <span class="leading-tight">Students</span>
-            </h3>
+        <div class="metric-card metric-teal">
+            <span class="metric-icon metric-icon-teal" aria-hidden="true">ST</span>
+            <span class="metric-label">Students</span>
+            <strong>{{ number_format($studentCount) }}</strong>
+            <span class="metric-note">Across your classes</span>
+        </div>
+        <div class="metric-card metric-amber">
+            <span class="metric-icon metric-icon-amber" aria-hidden="true">SB</span>
+            <span class="metric-label">Subjects</span>
+            <strong>{{ number_format($teacher->subjects_count) }}</strong>
+            <span class="metric-note">In your teaching list</span>
         </div>
     </div>
-</div>
-<div class="w-full block mt-8">
-    <div class="flex flex-wrap sm:flex-no-wrap justify-between">
-        <div class="w-full sm:w-1/2 mr-2 mb-6">
-            <h3 class="text-gray-700 uppercase font-bold mb-2">Class List</h3>
-            <div class="flex flex-wrap items-center">
-                @foreach ($teacher->classes as $class)
-                    <div class="w-full sm:w-1/2 text-center border border-gray-200 rounded">
-                        <div class="text-gray-800 uppercase font-semibold px-4 py-4 mb-2">{{ $class->class_name }}</div>
-                        <a href="{{ route('teacher.attendance.create',$class->id) }}" class="bg-gray-200 inline-block mb-4 text-xs text-gray-600 uppercase font-semibold px-4 py-2 border border-gray-200 rounded">Attendence</a>
+</section>
+
+<section class="dashboard-lower teacher-lower">
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="section-kicker">Teaching schedule</p>
+                <h3>Your classes</h3>
+            </div>
+        </div>
+        <div class="class-card-grid">
+            @forelse ($teacher->classes as $class)
+                <article class="class-card">
+                    <span class="class-card-mark">{{ strtoupper(substr($class->class_name, 0, 1)) }}</span>
+                    <div class="class-card-content">
+                        <strong>Class {{ $class->class_name }}</strong>
+                        <span>{{ number_format($class->students_count) }} students <span aria-hidden="true">·</span> {{ $class->subjects->count() }} subjects</span>
                     </div>
-                @endforeach
-            </div>
-        </div>
-        <div class="w-full sm:w-1/2 ml-2 mb-6">
-            <h3 class="text-gray-700 uppercase font-bold mb-2">Subject List</h3>
-            <div class="flex items-center bg-gray-200 rounded-tl rounded-tr">
-                <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-semibold">Code</div>
-                <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-semibold">Subject</div>
-                <div class="w-1/3 text-right text-gray-600 py-2 px-4 font-semibold">Teacher</div>
-            </div>
-            @foreach ($teacher->subjects as $subject)
-                <div class="flex items-center justify-between border border-gray-200">
-                    <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-medium">{{ $subject->subject_code }}</div>
-                    <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-medium">{{ $subject->name }}</div>
-                    <div class="w-1/3 text-right text-gray-600 py-2 px-4 font-medium">{{ $subject->teacher->user->name }}</div>
+                    <a class="button-primary button-small" href="{{ route('teacher.attendance.create', $class->id) }}">Take attendance</a>
+                </article>
+            @empty
+                <div class="empty-state">
+                    <strong>No classes assigned</strong>
+                    <span>Classes assigned to you will appear here.</span>
                 </div>
-            @endforeach
+            @endforelse
         </div>
     </div>
-</div> <!-- ./END TEACHER -->
+
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="section-kicker">Curriculum</p>
+                <h3>Your subjects</h3>
+            </div>
+        </div>
+        <div class="subject-list">
+            @forelse ($teacher->subjects as $subject)
+                <div class="subject-row">
+                    <span class="subject-code">{{ $subject->subject_code }}</span>
+                    <span><strong>{{ $subject->name }}</strong><small>{{ $subject->description }}</small></span>
+                </div>
+            @empty
+                <div class="empty-state">
+                    <strong>No subjects assigned</strong>
+                    <span>Your subjects will appear here.</span>
+                </div>
+            @endforelse
+        </div>
+    </div>
+</section>

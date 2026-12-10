@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Grade;
 use App\Parents;
 use App\Student;
+use App\Subject;
 use App\Teacher;
+use App\Attendance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,27 +37,57 @@ class HomeController extends Controller
         
         if ($user->hasRole('Admin')) {
 
-            $parents = Parents::latest()->get();
-            $teachers = Teacher::latest()->get();
-            $students = Student::latest()->get();
+            $studentCount = Student::count();
+            $teacherCount = Teacher::count();
+            $parentCount = Parents::count();
+            $classCount = Grade::count();
+            $subjectCount = Subject::count();
+            $attendanceToday = Attendance::whereDate('attendence_date', date('Y-m-d'))->count();
+            $recentStudents = Student::with(['user', 'class'])
+                ->latest()
+                ->take(5)
+                ->get();
 
-            return view('home', compact('parents','teachers','students'));
+            return view('home', compact(
+                'studentCount',
+                'teacherCount',
+                'parentCount',
+                'classCount',
+                'subjectCount',
+                'attendanceToday',
+                'recentStudents'
+            ));
 
         } elseif ($user->hasRole('Teacher')) {
 
-            $teacher = Teacher::with(['user','subjects','classes','students'])->withCount('subjects','classes')->findOrFail($user->teacher->id);
+            $teacher = Teacher::with([
+                'user',
+                'subjects',
+                'classes' => function ($query) {
+                    $query->withCount('students')->with('subjects');
+                },
+            ])->withCount('subjects', 'classes')->findOrFail($user->teacher->id);
 
             return view('home', compact('teacher'));
 
         } elseif ($user->hasRole('Parent')) {
             
-            $parents = Parents::with(['children'])->withCount('children')->findOrFail($user->parent->id); 
+            $parents = Parents::with(['children.user', 'children.class'])
+                ->withCount('children')
+                ->findOrFail($user->parent->id);
 
             return view('home', compact('parents'));
 
         } elseif ($user->hasRole('Student')) {
             
-            $student = Student::with(['user','parent','class','attendances'])->findOrFail($user->student->id); 
+            $student = Student::with([
+                'user',
+                'parent.user',
+                'class.subjects.teacher.user',
+                'attendances' => function ($query) {
+                    $query->latest('attendence_date')->with('teacher.user');
+                },
+            ])->findOrFail($user->student->id);
 
             return view('home', compact('student'));
 

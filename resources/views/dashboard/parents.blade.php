@@ -1,55 +1,57 @@
-<div class="w-full block mt-8">
-    <div class="flex flex-wrap sm:flex-no-wrap justify-between">
-        <div class="w-full sm:max-w-sm bg-gray-200 text-center border border-gray-300 rounded px-8 py-6 my-4 sm:my-0">
-            <h3 class="text-gray-700 uppercase font-bold">
-                <span class="text-4xl">{{ sprintf("%02d", $parents->children_count) }}</span>
-                <span class="leading-tight">Children</span>
-            </h3>
+<section class="dashboard-section">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">Family overview</p>
+            <h3>Your children</h3>
+        </div>
+        <span class="dashboard-date">{{ date('F j, Y') }}</span>
+    </div>
+
+    <div class="dashboard-grid dashboard-grid-three">
+        <div class="metric-card metric-indigo">
+            <span class="metric-icon metric-icon-indigo" aria-hidden="true">CH</span>
+            <span class="metric-label">Children</span>
+            <strong>{{ number_format($parents->children_count) }}</strong>
+            <span class="metric-note">Linked to your account</span>
+        </div>
+        <div class="metric-card metric-teal">
+            <span class="metric-icon metric-icon-teal" aria-hidden="true">SC</span>
+            <span class="metric-label">School</span>
+            <strong class="metric-word">Learning</strong>
+            <span class="metric-note">Stay close to their progress</span>
         </div>
     </div>
-</div>
+</section>
 
-<div class="w-full block mt-4 sm:mt-8">
-    <div class="flex flex-wrap sm:flex-no-wrap justify-between">
-        @foreach ($parents->children as $key => $children)
-            <div class="w-full bg-gray-200 text-center border border-gray-300 rounded px-8 py-6 mb-4 {{ ($key>=1) ? 'ml-0 sm:ml-2' : '' }} {{ ($parents->children_count===1) ? 'sm:max-w-sm' : '' }}">
-                <div class="text-gray-700 font-bold">
-                    <div class="mb-6">
-                        <div class="text-lg uppercase">{{ $children->user->name }}</div>
-                        <div class="text-sm lowercase leading-tight">{{ $children->user->email }}</div>
-                    </div>
+<section class="dashboard-panel family-panel">
+    <div class="panel-heading">
+        <div>
+            <p class="section-kicker">Student profiles</p>
+            <h3>Connected children</h3>
+        </div>
+    </div>
 
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Class :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->class->class_name }}</div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Role :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->roll_number }}</div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Phone :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->phone }}</div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Gender :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->gender }}</div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Date of Birth :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->dateofbirth }}</div>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="w-1/2 text-sm text-right">Address :</div>
-                        <div class="w-1/2 text-sm text-left ml-2">{{ $children->current_address }}</div>
-                    </div>
-
-                    <div class="mt-6">
-                        <a href="{{ route('attendance.show',$children->id) }}" class="bg-gray-100 inline-block mb-4 text-xs text-gray-600 uppercase font-semibold px-4 py-2 border border-gray-400 rounded">Attendence</a>
-                        <a href="{{ route('teacher.attendance.create',$children->id) }}" class="bg-gray-100 inline-block mb-4 text-xs text-gray-600 uppercase font-semibold px-4 py-2 border border-gray-400 rounded">Fees</a>
+    <div class="family-grid">
+        @forelse ($parents->children as $child)
+            <article class="family-card">
+                <div class="family-card-heading">
+                    <span class="student-avatar">{{ strtoupper(substr($child->user->name, 0, 1)) }}</span>
+                    <div>
+                        <strong>{{ $child->user->name }}</strong>
+                        <small>{{ $child->user->email }}</small>
                     </div>
                 </div>
+                <div class="family-details">
+                    <div><span>Class</span><strong>{{ $child->class->class_name ?? 'Not assigned' }}</strong></div>
+                    <div><span>Roll number</span><strong>{{ $child->roll_number }}</strong></div>
+                    <div><span>Student contact</span><strong>{{ $child->phone }}</strong></div>
+                </div>
+            </article>
+        @empty
+            <div class="empty-state">
+                <strong>No student profiles linked yet</strong>
+                <span>Contact the school administrator to connect your child's account.</span>
             </div>
-        @endforeach
+        @endforelse
     </div>
-</div> <!-- ./END PARENT -->
+</section>

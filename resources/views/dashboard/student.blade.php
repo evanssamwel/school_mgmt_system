@@ -1,173 +1,97 @@
-<div class="mt-8 bg-white rounded">
-        <div class="w-full max-w-2xl px-6 py-12">
+@php
+    $attendanceCount = $student->attendances->count();
+    $presentCount = $student->attendances->where('attendence_status', true)->count();
+    $attendanceRate = $attendanceCount ? round(($presentCount / $attendanceCount) * 100) : null;
+    $subjects = $student->class ? $student->class->subjects : collect();
+@endphp
 
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Name : 
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="block text-gray-600 font-bold">{{ $student->user->name }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Email :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->user->email }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Roll Number :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->roll_number }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Phone :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->phone }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Gender :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->gender }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Date of Birth :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->dateofbirth }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Current Address :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->current_address }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Permanent Address :
-                    </label>
-                </div>
-                <div class="md:w-2/3">
-                    <span class="text-gray-600 font-bold">{{ $student->permanent_address }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Class :
-                    </label>
-                </div>
-                <div class="md:w-2/3 block text-gray-600 font-bold">
-                    <span class="text-gray-600 font-bold">{{ $student->class->class_name }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Student Parent :
-                    </label>
-                </div>
-                <div class="md:w-2/3 block text-gray-600 font-bold">
-                    <span class="text-gray-600 font-bold">{{ $student->parent->user->name }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Parent Email :
-                    </label>
-                </div>
-                <div class="md:w-2/3 block text-gray-600 font-bold">
-                    <span class="text-gray-600 font-bold">{{ $student->parent->user->email }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Parent Phone :
-                    </label>
-                </div>
-                <div class="md:w-2/3 block text-gray-600 font-bold">
-                    <span class="text-gray-600 font-bold">{{ $student->parent->phone }}</span>
-                </div>
-            </div>
-            <div class="md:flex md:items-center mb-6">
-                <div class="md:w-1/3">
-                    <label class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                        Parent Address :
-                    </label>
-                </div>
-                <div class="md:w-2/3 block text-gray-600 font-bold">
-                    <span class="text-gray-600 font-bold">{{ $student->parent->current_address }}</span>
-                </div>
-            </div>
-
-            <div class="w-full px-0 md:px-6 py-12">
-                <div class="flex items-center bg-gray-200">
-                    <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-semibold">Code</div>
-                    <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-semibold">Subject</div>
-                    <div class="w-1/3 text-right text-gray-600 py-2 px-4 font-semibold">Teacher</div>
-                </div>
-                @foreach ($student->class->subjects as $subject)
-                    <div class="flex items-center justify-between border border-gray-200 -mb-px">
-                        <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-medium">{{ $subject->subject_code }}</div>
-                        <div class="w-1/3 text-left text-gray-600 py-2 px-4 font-medium">{{ $subject->name }}</div>
-                        <div class="w-1/3 text-right text-gray-600 py-2 px-4 font-medium">{{ $subject->teacher->user->name }}</div>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="w-full px-0 md:px-6 py-12">
-                <div class="flex items-center bg-gray-200">
-                    <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-semibold">Date</div>
-                    <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-semibold">Class</div>
-                    <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-semibold">Teacher</div>
-                    <div class="w-1/4 text-right text-gray-600 py-2 px-4 font-semibold">attendance</div>
-                </div>
-                @foreach ($student->attendances as $attendance)
-                    <div class="flex items-center justify-between border border-gray-200 -mb-px">
-                        <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-medium">{{ $attendance->attendence_date }}</div>
-                        <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-medium">{{ $attendance->class->class_name }}</div>
-                        <div class="w-1/4 text-left text-gray-600 py-2 px-4 font-medium">{{ $attendance->teacher->user->name }}</div>
-                        <div class="w-1/4 text-right text-gray-600 py-2 px-4 font-medium">
-                            @if($attendance->attendence_status)
-                                <span class="text-xs text-white bg-green-500 px-2 py-1 rounded">P</span>
-                            @else
-                                <span class="text-xs text-white bg-red-500 px-2 py-1 rounded">A</span>
-                            @endif
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>        
+<section class="dashboard-section">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">Your learning space</p>
+            <h3>Student overview</h3>
+        </div>
+        <span class="class-pill">Class {{ $student->class->class_name ?? 'Not assigned' }}</span>
     </div>
+
+    <div class="dashboard-grid dashboard-grid-three">
+        <div class="metric-card metric-indigo">
+            <span class="metric-icon metric-icon-indigo" aria-hidden="true">RN</span>
+            <span class="metric-label">Roll number</span>
+            <strong>{{ sprintf('%02d', $student->roll_number) }}</strong>
+            <span class="metric-note">Your class number</span>
+        </div>
+        <div class="metric-card metric-teal">
+            <span class="metric-icon metric-icon-teal" aria-hidden="true">SB</span>
+            <span class="metric-label">Subjects</span>
+            <strong>{{ $student->class ? $student->class->subjects->count() : 0 }}</strong>
+            <span class="metric-note">On your timetable</span>
+        </div>
+        <div class="metric-card metric-amber">
+            <span class="metric-icon metric-icon-amber" aria-hidden="true">AT</span>
+            <span class="metric-label">Attendance</span>
+            <strong>{{ $attendanceRate === null ? '--' : $attendanceRate . '%' }}</strong>
+            <span class="metric-note">{{ $presentCount }} of {{ $attendanceCount }} recorded days present</span>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-lower student-lower">
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="section-kicker">Keep learning</p>
+                <h3>Your subjects</h3>
+            </div>
+        </div>
+        <div class="subject-list">
+            @forelse ($subjects as $subject)
+                <div class="subject-row">
+                    <span class="subject-code">{{ $subject->subject_code }}</span>
+                    <span><strong>{{ $subject->name }}</strong><small>Teacher: {{ $subject->teacher->user->name ?? 'To be assigned' }}</small></span>
+                </div>
+            @empty
+                <div class="empty-state">
+                    <strong>No subjects available</strong>
+                    <span>Your class subjects will appear here.</span>
+                </div>
+            @endforelse
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="section-kicker">Recent records</p>
+                <h3>Attendance history</h3>
+            </div>
+        </div>
+        <div class="attendance-list">
+            @forelse ($student->attendances->take(6) as $attendance)
+                <div class="attendance-row">
+                    <span class="attendance-date">{{ \Carbon\Carbon::parse($attendance->attendence_date)->format('M j') }}</span>
+                    <span class="attendance-teacher">{{ $attendance->teacher->user->name ?? 'School staff' }}</span>
+                    @if ($attendance->attendence_status)
+                        <span class="attendance-status status-present">Present</span>
+                    @else
+                        <span class="attendance-status status-absent">Absent</span>
+                    @endif
+                </div>
+            @empty
+                <div class="empty-state">
+                    <strong>No attendance records yet</strong>
+                    <span>Your attendance will show here once it is recorded.</span>
+                </div>
+            @endforelse
+        </div>
+    </div>
+</section>
+
+<section class="student-support">
+    <div>
+        <p class="section-kicker">Need a hand?</p>
+        <h3>Keep your school details up to date</h3>
+        <p>Your parent or guardian is {{ $student->parent->user->name ?? 'linked to your account' }}.</p>
+    </div>
+    <a class="button-primary" href="{{ route('profile') }}">View your profile <span aria-hidden="true">→</span></a>
+</section>
