@@ -22136,7 +22136,7 @@ body.auth-shell {
 }
 
 .topbar #navdropdown {
-  margin-top: 3.25rem;
+  margin-top: 0.75rem;
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 0 0 0.75rem 0.75rem;
@@ -22156,6 +22156,10 @@ body.auth-shell {
   height: 2.25rem;
   border-radius: 0.5rem;
   color: #fff;
+}
+
+.auth-shell .mobile-sidebar-toggle {
+  display: none;
 }
 
 .sidebar {
