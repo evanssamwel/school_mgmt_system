@@ -34,8 +34,8 @@
                                 <div class="text-xs text-gray-500">{{ $assessment->assessment_date->format('M j, Y') }}</div>
                             </td>
                             <td class="px-4 py-3">
-                                <div>{{ $assessment->class->class_name }}</div>
-                                <div class="text-xs text-gray-500">{{ $assessment->subject->name }}</div>
+                                <div>{{ optional($assessment->class)->class_name ?? 'Former class' }}</div>
+                                <div class="text-xs text-gray-500">{{ optional($assessment->subject)->name ?? 'Former subject' }}</div>
                             </td>
                             <td class="px-4 py-3">{{ $assessment->term }}, {{ $assessment->school_year }}</td>
                             <td class="px-4 py-3">
@@ -44,13 +44,13 @@
                             </td>
                             <td class="px-4 py-3">
                                 {{ [
-                                    'emerging' => 'Emerging',
+                                    'below' => 'Below Expectations',
                                     'approaching' => 'Approaching Expectations',
                                     'meeting' => 'Meeting Expectations',
                                     'exceeding' => 'Exceeding Expectations',
                                 ][$assessment->achievement_level] }}
                             </td>
-                            <td class="px-4 py-3">{{ $assessment->recorder->name }}</td>
+                            <td class="px-4 py-3">{{ optional($assessment->recorder)->name ?? 'Former staff member' }}</td>
                         </tr>
                     @empty
                         <tr>

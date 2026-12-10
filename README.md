@@ -59,3 +59,11 @@ Additional demo accounts use the password `12345678`. Examples:
 - Parent: `mary.kamau@demo.com`
 - Student: `liam.otieno@demo.com`
 - Student: `sophia.mutua@demo.com`
+
+### Kenyan CBC/CBE progress
+
+Administrators and teachers can record learning progress from **CBE Assessments**. Each record includes the school year, term, subject, strand, competency or learning outcome, achievement level, evidence, and suggested next steps. Teachers can record progress only for a class they lead or a subject they teach.
+
+Learners and their linked parents can view recent progress on their dashboards. Student profiles also include an optional Senior School pathway interest or choice: STEM, Social Sciences, or Arts and Sports Science.
+
+The achievement descriptors are Below, Approaching, Meeting, and Exceeding Expectations. Schools should apply their own assessment guidance; these records are not sent to KNEC. SMS notifications and M-Pesa payments are not connected.

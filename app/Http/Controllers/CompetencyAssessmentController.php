@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 class CompetencyAssessmentController extends Controller
 {
     private $achievementLevels = [
-        'emerging',
+        'below',
         'approaching',
         'meeting',
         'exceeding',
@@ -60,9 +60,25 @@ class CompetencyAssessmentController extends Controller
         }
 
         $classes = $classesQuery->orderBy('class_numeric')->get();
+        $subjectOptions = [];
+
+        foreach ($classes as $class) {
+            foreach ($class->subjects as $subject) {
+                if (!isset($subjectOptions[$subject->id])) {
+                    $subjectOptions[$subject->id] = [
+                        'subject' => $subject,
+                        'class_ids' => [],
+                    ];
+                }
+
+                $subjectOptions[$subject->id]['class_ids'][] = $class->id;
+            }
+        }
+
+        $subjects = collect($subjectOptions)->values();
         $selectedClassId = old('class_id', $request->query('class_id'));
 
-        return view('assessments.create', compact('classes', 'selectedClassId'));
+        return view('assessments.create', compact('classes', 'subjects', 'selectedClassId'));
     }
 
     public function store(Request $request)

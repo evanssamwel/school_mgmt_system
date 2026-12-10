@@ -61,10 +61,10 @@
                     @forelse ($child->competencyAssessments->take(3) as $assessment)
                         <div class="mt-3 text-sm">
                             <div class="flex flex-wrap justify-between gap-1">
-                                <strong>{{ $assessment->subject->name }} · {{ $assessment->strand }}</strong>
+                                <strong>{{ optional($assessment->subject)->name ?? 'Former subject' }} · {{ $assessment->strand }}</strong>
                                 <span class="text-xs font-semibold text-indigo-700">
                                     {{ [
-                                        'emerging' => 'Emerging',
+                                        'below' => 'Below Expectations',
                                         'approaching' => 'Approaching Expectations',
                                         'meeting' => 'Meeting Expectations',
                                         'exceeding' => 'Exceeding Expectations',

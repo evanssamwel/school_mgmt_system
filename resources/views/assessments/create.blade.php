@@ -47,12 +47,10 @@
                         <label for="subject_id" class="mb-1 block text-sm font-semibold text-gray-700">Subject</label>
                         <select id="subject_id" name="subject_id" required class="w-full rounded border border-gray-300 bg-white px-3 py-2">
                             <option value="">Select subject</option>
-                            @foreach ($classes as $class)
-                                @foreach ($class->subjects as $subject)
-                                    <option value="{{ $subject->id }}" data-class-id="{{ $class->id }}" {{ (string) old('subject_id') === (string) $subject->id ? 'selected' : '' }}>
-                                        {{ $subject->name }} — {{ $class->class_name }}
-                                    </option>
-                                @endforeach
+                            @foreach ($subjects as $subjectOption)
+                                <option value="{{ $subjectOption['subject']->id }}" data-class-ids="{{ implode(',', $subjectOption['class_ids']) }}" {{ (string) old('subject_id') === (string) $subjectOption['subject']->id ? 'selected' : '' }}>
+                                    {{ $subjectOption['subject']->name }}
+                                </option>
                             @endforeach
                         </select>
                         @error('subject_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
@@ -90,7 +88,7 @@
                         <label for="achievement_level" class="mb-1 block text-sm font-semibold text-gray-700">Achievement level</label>
                         <select id="achievement_level" name="achievement_level" required class="w-full rounded border border-gray-300 bg-white px-3 py-2">
                             @foreach ([
-                                'emerging' => 'Emerging',
+                                'below' => 'Below Expectations',
                                 'approaching' => 'Approaching Expectations',
                                 'meeting' => 'Meeting Expectations',
                                 'exceeding' => 'Exceeding Expectations',
@@ -142,7 +140,10 @@
                         return;
                     }
 
-                    var isAvailable = option.getAttribute('data-class-id') === selectedClassId;
+                    var subjectClassIds = option.getAttribute('data-class-ids');
+                    var isAvailable = subjectClassIds
+                        ? subjectClassIds.split(',').indexOf(selectedClassId) !== -1
+                        : option.getAttribute('data-class-id') === selectedClassId;
                     option.hidden = !isAvailable;
                     option.disabled = !isAvailable;
 

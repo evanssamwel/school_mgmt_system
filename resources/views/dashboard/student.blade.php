@@ -108,12 +108,12 @@
             <article class="py-4">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                        <strong>{{ $assessment->subject->name }}</strong>
+                        <strong>{{ optional($assessment->subject)->name ?? 'Former subject' }}</strong>
                         <p class="text-sm text-gray-600">{{ $assessment->strand }} · {{ $assessment->learning_outcome }}</p>
                     </div>
                     <span class="rounded bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
                         {{ [
-                            'emerging' => 'Emerging',
+                            'below' => 'Below Expectations',
                             'approaching' => 'Approaching Expectations',
                             'meeting' => 'Meeting Expectations',
                             'exceeding' => 'Exceeding Expectations',

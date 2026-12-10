@@ -194,7 +194,7 @@
                 <div class="md:flex md:items-center mb-6">
                     <div class="md:w-1/3">
                         <label for="senior_school_pathway" class="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4">
-                            Senior School Pathway
+                            Senior School Pathway Interest / Choice
                         </label>
                     </div>
                     <div class="md:w-2/3">
@@ -204,7 +204,7 @@
                             <option value="social_sciences" {{ old('senior_school_pathway', $student->senior_school_pathway) === 'social_sciences' ? 'selected' : '' }}>Social Sciences</option>
                             <option value="arts_sports_science" {{ old('senior_school_pathway', $student->senior_school_pathway) === 'arts_sports_science' ? 'selected' : '' }}>Arts and Sports Science</option>
                         </select>
-                        <p class="text-gray-500 text-xs mt-1">Optional; use for learners considering Grades 10–12 pathways.</p>
+                        <p class="text-gray-500 text-xs mt-1">Optional interest or choice; this is not a school placement record.</p>
                         @error('senior_school_pathway')
                             <p class="text-red-500 text-xs italic">{{ $message }}</p>
                         @enderror

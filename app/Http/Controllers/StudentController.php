@@ -193,6 +193,7 @@ class StudentController extends Controller
     public function destroy(Student $student)
     {
         $user = User::findOrFail($student->user_id);
+        $student->competencyAssessments()->delete();
         $user->student()->delete();
         $user->removeRole('Student');
 

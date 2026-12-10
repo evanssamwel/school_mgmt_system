@@ -10,6 +10,7 @@ use App\Subject;
 use App\Teacher;
 use App\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use App\Http\Middleware\VerifyCsrfToken;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
@@ -21,6 +22,7 @@ class CompetencyAssessmentTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->withoutMiddleware(VerifyCsrfToken::class);
         app(PermissionRegistrar::class)->forgetCachedPermissions();
     }
 
@@ -83,6 +85,33 @@ class CompetencyAssessmentTest extends TestCase
         ]);
     }
 
+    public function test_assessment_rejects_levels_outside_the_cbe_scale()
+    {
+        $teacher = $this->createTeacher('teacher-invalid-level@example.test');
+        $class = $this->createClass($teacher, 'Grade 9');
+        $subject = $this->createSubject($teacher, 'Integrated Science');
+        $class->subjects()->attach($subject->id);
+        $student = $this->createStudent($class, 'learner-invalid-level@example.test');
+
+        $response = $this->actingAs($teacher->user)->post(route('assessments.store'), [
+            'class_id' => $class->id,
+            'student_id' => $student->id,
+            'subject_id' => $subject->id,
+            'school_year' => date('Y'),
+            'term' => 'Term 1',
+            'assessment_date' => date('Y-m-d'),
+            'strand' => 'Investigation',
+            'learning_outcome' => 'Uses evidence to explain observations',
+            'achievement_level' => 'emerging',
+        ]);
+
+        $response->assertSessionHasErrors('achievement_level');
+        $this->assertDatabaseMissing('competency_assessments', [
+            'student_id' => $student->id,
+            'achievement_level' => 'emerging',
+        ]);
+    }
+
     public function test_parent_dashboard_only_shows_assessments_for_their_children()
     {
         $parentUser = $this->createUser('parent-assessment@example.test');
@@ -108,6 +137,14 @@ class CompetencyAssessmentTest extends TestCase
         $response = $this->actingAs($parentUser)->get(route('home'));
 
         $response->assertOk()
+            ->assertSee('Own learner outcome')
+            ->assertDontSee('Unrelated learner outcome');
+        $this->get(route('assessments.index'))->assertForbidden();
+
+        $studentUser = User::findOrFail($ownChild->user_id);
+        $studentResponse = $this->actingAs($studentUser)->get(route('home'));
+
+        $studentResponse->assertOk()
             ->assertSee('Own learner outcome')
             ->assertDontSee('Unrelated learner outcome');
     }
