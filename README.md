@@ -67,3 +67,5 @@ Administrators and teachers can record learning progress from **CBE Assessments*
 Learners and their linked parents can view recent progress on their dashboards. Student profiles also include an optional Senior School pathway interest or choice: STEM, Social Sciences, or Arts and Sports Science.
 
 The achievement descriptors are Below, Approaching, Meeting, and Exceeding Expectations. Schools should apply their own assessment guidance; these records are not sent to KNEC. SMS notifications and M-Pesa payments are not connected.
+
+For planned work and a handoff for future development, see [FUTURE_UPDATES_2027.md](FUTURE_UPDATES_2027.md).
