@@ -11,6 +11,24 @@
 08. `php artisan db:seed`
 09. `php artisan serve`
 
+### Docker installation
+
+Docker 20.10+ with Compose is sufficient; no local PHP or Composer installation is needed.
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:8000`.
+
+The containers automatically create `.env`, generate the application key, run migrations, and seed the demo users on the first startup.
+
+Stop the containers with `docker compose down`. Add `-v` to also delete the database:
+
+```bash
+docker compose down -v
+```
+
 
 ### Credentials
 
