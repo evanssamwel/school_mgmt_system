@@ -38,3 +38,24 @@ To test application the database is seeding with users :
 -   Teacher : email = teacher@demo.com, password = 12345678 and Role: Teacher
 -   Parent : email = parent@demo.com, password = 12345678 and Role: Parent
 -   Student : email = student@demo.com, password = 12345678 and Role: Student
+
+### Demo data
+
+The database seeder also creates:
+
+- 3 additional teachers
+- 3 additional parents
+- 9 additional students
+- 3 grades
+- 5 subjects
+- 15 grade-subject assignments
+- 100 attendance records
+
+Additional demo accounts use the password `12345678`. Examples:
+
+- Teacher: `amina.hassan@demo.com`
+- Teacher: `james.mwangi@demo.com`
+- Parent: `peter.otieno@demo.com`
+- Parent: `mary.kamau@demo.com`
+- Student: `liam.otieno@demo.com`
+- Student: `sophia.mutua@demo.com`

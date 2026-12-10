@@ -19,10 +19,10 @@ class RolesAndPermissionsSeeder extends Seeder
         // create permissions
         // Permission::create(['name' => 'edit articles']);
 
-        $role = Role::create(['name' => 'Admin']);
-        $role = Role::create(['name' => 'Teacher']);
-        $role = Role::create(['name' => 'Parent']);
-        $role = Role::create(['name' => 'Student']);
+        Role::firstOrCreate(['name' => 'Admin']);
+        Role::firstOrCreate(['name' => 'Teacher']);
+        Role::firstOrCreate(['name' => 'Parent']);
+        Role::firstOrCreate(['name' => 'Student']);
 
         // $role->givePermissionTo('edit articles');
     }
